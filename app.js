@@ -1,4 +1,5 @@
 import express from 'express'
+import cors from 'cors'
 import songsRouter from './routers/songsRouter.js'
 import errorsHandler from './middlewares/errorsHandler.js';
 import notFound from './middlewares/notFound.js';
@@ -8,6 +9,10 @@ const app = express();
 const PORT = 3000;
 
 // middleware 
+app.use(cors({
+    origin: 'http://localhost:5173'
+}));
+
 app.use(express.json());
 
 // prima route
