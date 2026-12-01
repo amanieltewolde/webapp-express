@@ -1,6 +1,7 @@
 import express from 'express'
 import cors from 'cors'
 import songsRouter from './routers/songsRouter.js'
+import genresRouter from './routers/genresRouter.js'
 import errorsHandler from './middlewares/errorsHandler.js';
 import notFound from './middlewares/notFound.js';
 
@@ -22,6 +23,7 @@ app.get('/', (req, res) => {
 
 // registrazione router
 app.use('/songs', songsRouter);
+app.use('/genres', genresRouter);
 
 // middlewares
 app.use(errorsHandler)
