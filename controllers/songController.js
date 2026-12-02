@@ -82,7 +82,7 @@ export async function store(req, res) {
         }
     })
 
-    res.sendStatus(201)
+    res.status(201).json(newSong)
 }
 export async function update(req, res) {
     const id = Number(req.params.id);
