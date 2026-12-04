@@ -58,14 +58,16 @@ export async function show(req, res) {
 export async function store(req, res) {
     const { title, artist, releaseDate, lyrics, genreId } = req.body;
 
+    const image = req.file ? `uploads/${req.file.filename}` : null;
+
     // Validazione dati in ingresso dal client
-    if (!isValidYear(releaseDate) || !isValidString(title) || !isValidString(artist)) {
+    if (!isValidYear(Number(releaseDate)) || !isValidString(title) || !isValidString(artist)) {
         return sendErrors(res, 400, 'Title, artist and releaseDate are required datas')
     }
 
     const genre = await prisma.genre.findUnique({
         where: {
-            id: genreId
+            id: Number(genreId)
         }
     })
 
@@ -76,9 +78,10 @@ export async function store(req, res) {
         data: {
             title,
             artist,
-            releaseDate,
+            releaseDate: Number(releaseDate),
             lyrics,
-            genreId,
+            genreId: Number(genreId),
+            image,
         }
     })
 
