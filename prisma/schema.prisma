@@ -13,6 +13,7 @@ model Song {
   artist      String   @db.VarChar(50)
   releaseDate Int
   lyrics      String?  @db.Text
+  image       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   genre       Genre    @relation(fields: [genreId], references: [id])
