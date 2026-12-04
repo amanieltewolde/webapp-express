@@ -107,11 +107,13 @@ export async function update(req, res) {
 
     const { title, artist, releaseDate, lyrics, genreId } = req.body;
 
+    const image = req.file ? `uploads/${req.file.filename}` : undefined;
+
     // Validazione esistenza genreId in db
     if (genreId) {
         const genre = await prisma.genre.findUnique({
             where: {
-                id: genreId
+                id: Number(genreId)
             }
         })
         if (!genre) return sendErrors(res, 404, 'genreId does not exist')
@@ -124,9 +126,10 @@ export async function update(req, res) {
         data: {
             title,
             artist,
-            releaseDate,
+            releaseDate: releaseDate ? Number(releaseDate) : undefined,
             lyrics,
-            genreId,
+            genreId: genreId ? Number(genreId) : undefined,
+            image,
         }
     })
 
