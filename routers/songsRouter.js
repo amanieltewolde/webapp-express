@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { destroy, index, show, store, update } from "../controllers/songController.js";
+import upload from "../middlewares/upload.js";
 
 const router = Router();
 
@@ -12,10 +13,10 @@ router.get('/', index)
 router.get('/:id', show)
 
 //Store 
-router.post('/', store)
+router.post('/', upload.single('image'), store)
 
 //Update 
-router.patch('/:id', update)
+router.patch('/:id', upload.single('image'), update)
 
 // Delete
 router.delete('/:id', destroy)
