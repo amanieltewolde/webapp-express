@@ -9,10 +9,12 @@ import notFound from './middlewares/notFound.js';
 const app = express();
 const PORT = 3000;
 
-// middleware 
+// middlewares
 app.use(cors({
     origin: 'http://localhost:5173'
 }));
+
+app.use(express.static('public'))
 
 app.use(express.json());
 
