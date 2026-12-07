@@ -1,7 +1,9 @@
+import path from "path";
 import prisma from "../lib/prisma.js";
 import isValidString from "../lib/utlities/isValidString.js";
 import isValidYear from "../lib/utlities/isValidYear.js";
 import sendErrors from "../lib/utlities/sendErrors.js";
+import fs from 'fs/promises'
 
 export async function index(req, res) {
     const { limit, skip } = req.query;
@@ -158,6 +160,10 @@ export async function destroy(req, res) {
             id,
         }
     })
+
+    if (song.image) {
+        await fs.unlink(path.join(process.cwd(), 'public', song.image))
+    }
 
     res.sendStatus(204);
 }
